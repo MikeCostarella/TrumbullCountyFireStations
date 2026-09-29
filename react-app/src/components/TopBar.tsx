@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import type { LayerState } from './MapLayersControl';
+import BaseMapPicker from '../vendor/basemaps/BaseMapPicker';
+import type { BaseMapId } from '../vendor/basemaps/basemaps';
 
 export type ViewId = 'map' | 'list';
 
@@ -24,9 +26,12 @@ interface Props {
   onToggle: (open: boolean) => void;
   layers: LayerState;
   onLayersChange: (next: LayerState) => void;
+  /** Base map choice and its setter (useBaseMap in App). */
+  baseMap: BaseMapId;
+  onSetBaseMap: (id: BaseMapId) => void;
 }
 
-export default function TopBar({ active, onSelect, open, onToggle, layers, onLayersChange }: Props) {
+export default function TopBar({ active, onSelect, open, onToggle, layers, onLayersChange, baseMap, onSetBaseMap }: Props) {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -93,6 +98,17 @@ export default function TopBar({ active, onSelect, open, onToggle, layers, onLay
               );
             })}
           </ul>
+        </div>
+
+        <div className="drawer-group">
+          <div className="drawer-group-title">Base map</div>
+          <BaseMapPicker
+            value={baseMap}
+            onChange={onSetBaseMap}
+            title=""
+            optionClassName="drawer-check"
+            hints={false}
+          />
         </div>
 
         <div className="drawer-group">

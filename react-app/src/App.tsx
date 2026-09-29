@@ -5,6 +5,7 @@ import type { Station } from './types/station';
 import { departmentCount } from './lib';
 import { useGeolocation } from './useGeolocation';
 import TopBar from './components/TopBar';
+import { useBaseMap } from './vendor/basemaps/useBaseMap';
 import type { ViewId } from './components/TopBar';
 import TitleBar from './components/TitleBar';
 import StationSearch from './components/StationSearch';
@@ -24,6 +25,7 @@ export default function App() {
   const [invalidateTick, setInvalidateTick] = useState(0);
   const [youFlyTick, setYouFlyTick] = useState(0);
   const [layers, setLayers] = useState<LayerState>({ municipalities: true, townships: true });
+  const [baseMap, setBaseMap] = useBaseMap();
 
   const mapRef = useRef<L.Map | null>(null);
   const markerRefs = useRef<Record<string, L.Marker>>({});
@@ -91,6 +93,8 @@ export default function App() {
         onToggle={setMenuOpen}
         layers={layers}
         onLayersChange={setLayers}
+        baseMap={baseMap}
+        onSetBaseMap={setBaseMap}
       />
 
       <div className="view-pane" style={{ display: view === 'map' ? 'block' : 'none' }}>
@@ -104,6 +108,7 @@ export default function App() {
         <LocateControl status={geo.status} onLocate={handleLocate} />
         <div id="map" style={{ position: 'absolute', inset: 0 }}>
           <StationMap
+            baseMap={baseMap}
             stations={STATIONS}
             markerRefs={markerRefs}
             registerMap={registerMap}

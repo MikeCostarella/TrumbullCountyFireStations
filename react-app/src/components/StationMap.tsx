@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { MapContainer, TileLayer, Marker, Tooltip, Popup, useMap } from 'react-leaflet';
+import { MapContainer, Marker, Tooltip, Popup, useMap } from 'react-leaflet';
+import BaseMapLayers from '../vendor/basemaps/BaseMapLayers';
+import { CARTO_VOYAGER } from '../vendor/basemaps/basemaps';
+import type { BaseMapId } from '../vendor/basemaps/basemaps';
 import L from 'leaflet';
 import type { Station } from '../types/station';
 import { gmapsUrl } from '../lib';
@@ -68,6 +71,8 @@ function MapBridge({
 }
 
 interface Props {
+  /** Base map choice (streets / aerial / hybrid) from useBaseMap(). */
+  baseMap?: BaseMapId;
   stations: Station[];
   markerRefs: React.MutableRefObject<Record<string, L.Marker>>;
   registerMap: (map: L.Map) => void;
@@ -79,6 +84,7 @@ interface Props {
 }
 
 export default function StationMap({
+  baseMap = 'streets',
   stations,
   markerRefs,
   registerMap,
@@ -105,12 +111,9 @@ export default function StationMap({
       center={[41.3, -80.76]}
       zoom={10}
     >
-      <TileLayer
-        url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=cb1_2mty_1_1564a95dd2e80809e16b1914"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-        subdomains="abcd"
-        maxZoom={19}
-      />
+      {/* CARTO Voyager streets, or OSIP aerial (+ CARTO labels for hybrid); see
+          vendor/basemaps. Moves maxZoom with the choice (aerial to 21). */}
+      <BaseMapLayers baseMap={baseMap} streets={CARTO_VOYAGER} streetsLabels={null} />
       <FitBounds stations={stations} />
       <BoundaryLayers
         showMunicipalities={layers.municipalities}
