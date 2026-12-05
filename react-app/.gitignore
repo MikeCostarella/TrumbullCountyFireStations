@@ -17,3 +17,6 @@ npm-debug.log*
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# Build leftovers (fleet standard gitignore)
+vite.config.*.timestamp-*
