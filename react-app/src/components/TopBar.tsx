@@ -74,6 +74,13 @@ export default function TopBar({ active, onSelect, open, onToggle, layers, onLay
             ✕
           </button>
         </div>
+        {/* Statehouse Home is always the first menu item (FleetStandards: statehouse-home). */}
+        <a href="https://mikecostarella.github.io/StatehouseHome/" target="_blank" rel="noopener noreferrer" className="drawer-item drawer-repo">
+          <span className="drawer-item-label">
+            Statehouse Home <span className="drawer-ext" aria-hidden="true">↗</span>
+          </span>
+          <span className="drawer-item-hint">The home page for all the Ohio apps</span>
+        </a>
 
         <div className="drawer-group">
           <div className="drawer-group-title">Views</div>
